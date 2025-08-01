@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.S.Rangasamy College of Technology</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+ <!-- Link to your styles.css -->
+</head>
+<body>
+    <div id="loader">
+        <div class="hourglass"></div>
+      </div>
+      
+    <div class="top-bar">
+        <div>TNEA Code: <span>2607</span></div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ksrct1994">
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook">
+            </a>
+            <a href="https://x.com/ksrct1994?mx=2">
+                <img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X">
+            </a>
+            <a href="https://www.instagram.com/ksrct1994/">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384031.png" alt="Instagram Logo" class="social-icon">
+
+            </a>
+            
+            <a href="https://www.youtube.com/@ksrct1994">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384028.png" alt="YouTube" class="social-icon">
+            </a>
+            <a href="https://www.linkedin.com/school/ksrct1994/">
+                <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn">
+            </a>
+            <a href="https://t.me/ksrct1994">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://ksrct.ac.in/assets/images/ksrct-logo.png" alt="KSRCT Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/place">Place</a></li>
+            <li><a href="/people">People</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+       
+    </nav>
+
+    <div class="divider"></div>
+
+    <!-- Example Content Section -->
+    <div class="content">
+        <p>Welcome to KSRCT! </p>
+    </div>
+
+    <main>
+        <section class="about">
+            <h2>About K.S.Rangasamy College of Technology</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        K.S.Rangasamy College of Technology (KSRCT) was started in the year 1994. This institution is located in a scenic campus area near Tiruchengode, Tamil Nadu. It is a pioneering Institution in providing quality technical education with 14 U.G., 11 P.G., and 12 Ph.D. programs. The College is approved by AICTE and affiliated with Anna University, Chennai. KSRCT has been granted Autonomous status by UGC and secured the 99th position in NIRF 2017 ranking and 51 - 100 band in NIRF Innovation Ranking 2023 on Engineering discipline. 
+                    </p>
+                    <p>
+                        This holistic learning experience includes cutting-edge infrastructure, an AICTE - IDEA Lab, an ATAL Community Innovation Centre, MSME incubation centre, and an IIC 5.0 rated 4 stars with mentor status. The National Technical Textile Mission (NTTM) funded with 6.5 crore rupees earmarked for fostering cutting-edge research and development. Nasscom Future Skills Prime certifications, digital libraries, TNSCST IPR Cell, Centers of research excellence and more are offered to enhance students' technical skills.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="static/images/maingate.jpg" style="width: 700px; height: 450px;" alt="KSRCT Main Gate">
+
+                </div>
+            </div>
+        </section>
+
+
+        <section class="vision-mission">
+            <div class="vision">
+                <h3>Vision</h3>
+                <p>To produce the most competent Scientists, Engineers, Technologists, Entrepreneurs, Managers and Researchers through quality Education.</p>
+            </div>
+            <div class="mission">
+                <h3>Mission</h3>
+                <p>To achieve academic excellence in Science, Engineering, Technology, Management and 
+                    Research through objective and innovative teaching methods; dedicated and duty conscious faculty; 
+                    continual and consistent updation of facilities; welfare and quality improvement of the faculty and
+                     a system of continual process improvement.</p>
+               
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.addEventListener("load", function() {
+          var loader = document.getElementById("loader");
+          loader.style.opacity = "0";  // Start fading out
+          setTimeout(function() {
+            loader.style.display = "none";  // After fade-out, hide it completely
+          }, 800); // Wait 800ms (same as transition duration)
+        });
+      </script>
+      
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 K.S.Rangasamy College of Technology</p>
+    </footer>
+</body>
+</html>

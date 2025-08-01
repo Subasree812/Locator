@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>K.S.Rangasamy College of Technology</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <title>Lab Availability</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            display: inline-block;
+            background: #fff;
+            margin: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            width: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #333;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            color: #fff;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-yes {
+            background-color: #28a745;
+        }
+
+        .btn-yes:hover {
+            background-color: #218838;
+        }
+
+        .btn-no {
+            background-color: #dc3545;
+        }
+
+        .btn-no:hover {
+            background-color: #c82333;
+        }
+
+        .btn-yes.active {
+            background-color: #155724 !important;
+        }
+
+        .btn-no.active {
+            background-color: #721c24 !important;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            background-color: #ff4444;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <span>TNEA Code: 2607</span>
+        </div>
+        <div class="header-main">
+            <h1>K S Rangasamy College of Technology</h1>
+            <nav>
+                <a href="/admin" style="color: white;">Admin </a>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>CSE Lab 1</h3>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="toggleActive(this, 'CSE Lab-1', 'Available')">Available</button>
+                <button class="btn btn-no" onclick="toggleActive(this, 'CSE Lab-1', 'Not Available')">Not Available</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>CSE Lab 2</h3>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="toggleActive(this, 'CSE Lab-2', 'Available')">Available</button>
+                <button class="btn btn-no" onclick="toggleActive(this, 'CSE Lab-2', 'Not Available')">Not Available</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Net Lab</h3>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="toggleActive(this, 'NET Lab', 'Available')">Available</button>
+                <button class="btn btn-no" onclick="toggleActive(this, 'NET Lab', 'Not Available')">Not Available</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleActive(button, labName, status) {
+            const buttons = button.parentNode.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            fetch('/update_availability', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ lab_name: labName, status: status })
+            })
+            .then(response => response.json())
+            .then(data => alert(data.message || data.error))
+            .catch(error => console.error("Error:", error));
+
+            alert(`${labName} status updated to: ${status}`);
+        }
+
+        function logout() {
+            alert("Logging out...");
+            window.location.href = "/"; // Redirect to index.html
+        }
+    </script>
+    
+    <footer class="footer">
+        <p>© 2024 K.S.Rangasamy College of Technology</p>
+    </footer>
+</body>
+</html>

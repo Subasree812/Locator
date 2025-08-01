@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.S.Rangasamy College of Technology</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 20px;
+            margin: 0;
+            text-align: center;
+        }
+        h1, h2 {
+            color: #f9f9f9;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            width: 100%;
+        }
+        .image-card {
+            width: 100%;
+            max-width: 800px; /* Limit max width */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .image-card img {
+            width: 60%; /* Make the image smaller */
+            height: auto;
+            border-radius: 5px;
+            margin: 0 auto;
+            display: block;
+        }
+        .faculty-details-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping for new rows */
+            justify-content: center; /* Center the content */
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 20px;
+        }
+        .faculty-details {
+            width: 45%; /* Set each faculty box to take up 45% width */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .faculty-details p {
+            margin: 5px 0;
+        }
+        .faculty-details h3 {
+            color: #007BFF;
+        }
+        @media (max-width: 768px) {
+            .faculty-details {
+                width: 90%; /* Stack faculty details in a single column on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div>TNEA Code: <span>2607</span></div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" alt="Facebook"></a>
+            <a href="https://x.com/ksrct1994?mx=2"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X"></a>
+            <a href="https://www.instagram.com/ksrct1994/#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" alt="Instagram"></a>
+            <a href="https://www.youtube.com/@ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384012.png" alt="YouTube"></a>
+            <a href="https://www.linkedin.com/school/ksrct1994/"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn"></a>
+            <a href="https://t.me/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://ksrct.ac.in/assets/images/ksrct-logo.png" alt="KSRCT Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/place">Place</a></li>
+            <li><a href="/people">People</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+       
+    </nav>
+    <div class="divider"></div>
+    {% if matches %}
+    <h1>Matching Images</h1>
+    <div class="container">
+        {% for match in matches %}
+        <div class="image-card">
+            <img src="/get-image/{{ match.filename }}" alt="Matching Image">
+            <p><strong>Filename:</strong> {{ match.filename }}</p>
+            <p><strong>Similarity:</strong> {{ match.similarity_score }}</p>
+        </div>
+
+        {% if match.person_details %}
+        <div class="faculty-details-container">
+            {% for person in match.person_details %}
+            <div class="faculty-details">
+                <h3>Faculty Details for this Match</h3>
+                <p><strong>Name:</strong> {{ person.name }}</p>
+                <p><strong>Department:</strong> {{ person.department }}</p>
+                <p><strong>Designation:</strong> {{ person.designation }}</p>
+                <p><strong>College:</strong> {{ person.college }}</p>
+                <p><strong>Email:</strong> {{ person.email }}</p>
+                <p><strong>Mobile No:</strong> {{ person.mobile_number }}</p>
+                <hr> <!-- Separator between different faculty details -->
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No matching images found.</p>
+    {% endif %}
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 K.S.Rangasamy College of Technology</p>
+    </footer>
+
+</body>
+</html>

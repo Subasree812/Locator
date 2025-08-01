@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+ 
+</head>
+<body>
+<div class="top-bar">
+        <div>TNEA Code: <span>2607</span></div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" alt="Facebook"></a>
+            <a href="https://x.com/ksrct1994?mx=2"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X"></a>
+            <a href="https://www.instagram.com/ksrct1994/#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" alt="Instagram"></a>
+            <a href="https://www.youtube.com/@ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384012.png" alt="YouTube"></a>
+            <a href="https://www.linkedin.com/school/ksrct1994/"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn"></a>
+            <a href="https://t.me/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://ksrct.ac.in/assets/images/ksrct-logo.png" alt="KSRCT Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/place">Place</a></li>
+            <li><a href="/people">People</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+       
+    </nav>
+    <div class="divider"></div>
+
+    <h1 >Search for People</h1>
+    <input type="text" id="searchBar" placeholder="Type a name..." autocomplete="off">
+    <div id="results"></div>
+    <div id="profileCard" class="profile-card" style="display: none;">
+        <img id="profilePic" src="" alt="Profile Picture">
+        <div class="profile-details">
+            <h2 id="profileName"></h2>
+            <p id="profileDepartment"></p>
+            <p id="profileDesignation"></p>
+            <p id="profileExpertise"></p>
+            <p id="profileCollege"></p>
+            <p>Email: <span id="profileEmail"></span></p>
+            <p>Phone: <span id="profilePhone"></span></p>
+        </div>
+    </div>
+ <!-- Footer -->
+ <footer class="footer">
+    <p>© 2024 K.S.Rangasamy College of Technology</p>
+</footer>
+
+    <script>
+        const searchBar = document.getElementById("searchBar");
+        const resultsDiv = document.getElementById("results");
+        const profileCard = document.getElementById("profileCard");
+        const profilePic = document.getElementById("profilePic");
+        const profileName = document.getElementById("profileName");
+        const profileDepartment = document.getElementById("profileDepartment");
+        const profileDesignation = document.getElementById("profileDesignation");
+        const profileExpertise = document.getElementById("profileExpertise");
+        const profileCollege = document.getElementById("profileCollege");
+        const profileEmail = document.getElementById("profileEmail");
+        const profilePhone = document.getElementById("profilePhone");
+
+        searchBar.addEventListener("input", async () => {
+            const query = searchBar.value.trim();
+            if (query) {
+                const response = await fetch(`/api/search?query=${query}`);
+                const results = await response.json();
+                resultsDiv.innerHTML = "";
+                results.forEach(person => {
+                    const div = document.createElement("div");
+                    div.className = "result-item";
+                    div.textContent = person.name;
+                    div.dataset.personId = person.person_id;
+
+                    const resultInfo = document.createElement("div");
+                    resultInfo.className = "result-info";
+                    resultInfo.innerHTML = `${person.department} - ${person.college}`;
+                    div.appendChild(resultInfo);
+
+                    div.addEventListener("click", () => showProfile(person.person_id));
+                    resultsDiv.appendChild(div);
+                });
+            } else {
+                resultsDiv.innerHTML = "";
+                profileCard.style.display = "none";
+            }
+        });
+
+        async function showProfile(personId) {
+            const response = await fetch(`/api/person/${personId}`);
+            const data = await response.json();
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            profilePic.src = data.profile_pic || "default-profile.png"; // Use a placeholder if no image URL is provided
+            profileName.textContent = data.name;
+            profileDepartment.textContent = `Department: ${data.department}`;
+            profileDesignation.textContent = `Designation: ${data.designation}`;
+            profileExpertise.textContent = `Area of Expertise: ${data.area_of_expertise}`;
+            profileCollege.textContent = `College: ${data.college}`;
+            profileEmail.textContent = data.email;
+            profilePhone.textContent = data.phone;
+            profileCard.style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>

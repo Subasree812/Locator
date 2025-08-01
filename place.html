@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.S.Rangasamy College of Technology</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+ <!-- Link to your styles.css -->
+</head>
+<body>
+    <div class="top-bar">
+        <div>TNEA Code: <span>2607</span></div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" alt="Facebook"></a>
+            <a href="https://x.com/ksrct1994?mx=2"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670151.png" alt="X"></a>
+            <a href="https://www.instagram.com/ksrct1994/#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" alt="Instagram"></a>
+            <a href="https://www.youtube.com/@ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384012.png" alt="YouTube"></a>
+            <a href="https://www.linkedin.com/school/ksrct1994/"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn"></a>
+            <a href="https://t.me/ksrct1994"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://ksrct.ac.in/assets/images/ksrct-logo.png" alt="KSRCT Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/place">Place</a></li>
+            <li><a href="/people">People</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+       
+    </nav>
+
+    <div class="divider"></div>
+    <!-- Main Section -->
+    <main>
+        <section id="search-by-place">
+            <h1>Search by Place</h1>
+            <form id="search-place-form" action="place-details.html" method="get">
+                <label for="place-select">Choose a Place:</label>
+                <select id="place-select" name="place" required>
+                    <option value="" disabled selected>-- Select a Place --</option>
+                    <option value="it-park">IT Park</option>
+                    <option value="academic-block">Academic Block</option>
+                    <option value="main-block">Main Block</option>
+                </select>
+                <button type="button" id="view-details-btn">View Details</button>
+            </form>
+            <div id="place-details">
+                <!-- Details of the selected place and cards will appear here -->
+            </div>
+        </section>
+        <!-- Spinner -->
+<div id="spinner" style="display:none; text-align:center;">
+    <img src="https://i.gifer.com/ZZ5H.gif" alt="Loading..." />
+</div>
+
+        <script>
+            const placeCardsData = {
+                "it-park": [
+                    {
+                        id: "cse-lab-1",
+                        name: "CSE Lab 1",
+                        description: "Equipped with 50 computers for programming practice.",
+                        assistance: "R.Mythili",
+                        image: "https://ksrct.ac.in/assets/images/cse/infrastructure/industry2.jpg",
+                        present: true
+                    },
+                    {
+                        id: "cse-lab-2",
+                        name: "CSE Lab 2",
+                        description: "Advanced lab for IoT projects and development.",
+                        assistance: "K.Sudha, DCA",
+                        image: "https://ksrct.ac.in/assets/images/cse/infrastructure/lab2.jpg",
+                        present: false
+                    },
+                    {
+                        id: "NET-Lab",
+                        name: "NET Lab",
+                        description: "Networking research lab with Cisco routers.",
+                        assistance: "S.Vinoth, ITI",
+                        image: "https://ksrct.ac.in/assets/images/cse/infrastructure/industry2.jpg",
+                        present: true
+                    }
+                ],
+                "academic-block": [],
+                "main-block": []
+            };
+        
+            document.getElementById("view-details-btn").addEventListener("click", function() {
+                const dropdown = document.getElementById("place-select");
+                const selectedPlace = dropdown.value;
+                const placeDetailsDiv = document.getElementById("place-details");
+        
+                
+                // Clear previous details
+                placeDetailsDiv.innerHTML = "";
+        
+                if (selectedPlace === "it-park") {
+                    // If IT Park is selected, show the place cards
+                    placeCardsData["it-park"].forEach(card => {
+                        const cardDiv = document.createElement("div");
+                        cardDiv.className = "card";
+                        cardDiv.style.border = "1px solid #ccc";
+                        cardDiv.style.padding = "10px";
+                        cardDiv.style.margin = "10px";
+                        cardDiv.style.borderRadius = "5px";
+                        cardDiv.style.textAlign = "center";
+                        cardDiv.style.display = "inline-block";
+                        cardDiv.style.width = "200px";
+        
+                        cardDiv.innerHTML = `
+                            <img src="${card.image}" alt="${card.name}" style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+                            <h3>${card.name}</h3>
+                            <p>${card.description}</p>
+                            <p>Lab Assistance: ${card.assistance}</p>
+                            <button onclick="checkAvailability('${card.id}')" style="text-decoration:none; color:white; background-color:blue; padding:5px 10px; border-radius:5px;">Check Availability</button>
+                            <br>
+                            <a href="https://maps.app.goo.gl/MUAvX2dT5AxyduV48" target="_blank" style="text-decoration:none; color:white; background-color:green; padding:5px 10px; border-radius:5px; margin-top:10px; display:block;">Location</a>
+                        `;
+        
+                        placeDetailsDiv.appendChild(cardDiv);
+                    });
+                } else {
+                    placeDetailsDiv.innerHTML = "<p>No additional details available for this place.</p>";
+                }
+            });
+        
+            function checkAvailability(labId) {
+                fetch(`/get_availability?lab_id=${labId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(`${data.lab_name} is currently ${data.status}`);
+                    })
+                    .catch(error => {
+                        console.error("Error fetching lab availability:", error);
+                    });
+            }
+            
+        </script>
+        
+
+        <section id="search-by-photo">
+            <h2>Search by Photo</h2>
+            <h3>Use Live Camera to Capture a Photo</h3>
+            <button id="start-camera">Capture Photo</button>
+            <canvas id="canvas" width="50" height="50"></canvas>
+            <form id="photo-upload-form" action="/compare-image" method="POST" enctype="multipart/form-data">
+                <label for="photo-upload">Upload a Photo to Compare:</label>
+                <input type="file" id="photo-upload" name="photo" accept="image/*" required>
+                <button type="submit">Compare</button>
+            </form>
+            
+        </section>
+        
+        <!-- New Section: Search by QR -->
+        <section id="search-by-qr">
+            <h2>Search by QR</h2>
+            <p>Scan the QR code to get details about a place.</p>
+            <button id="scan-qr">Scan QR</button>
+            
+            <div id="qr-result">
+                QR Code Result: <span id="qr-result-content"></span>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 K.S.Rangasamy College of Technology</p>
+    </footer>
+
+    <script src="https://unpkg.com/jsQR/dist/jsQR.js"></script>
+    <script>
+        // QR Scanner functionality
+        document.getElementById('scan-qr').addEventListener('click', function () {
+            const videoElement = document.createElement('video');
+            document.body.appendChild(videoElement);
+
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                .then(function (stream) {
+                    videoElement.srcObject = stream;
+                    videoElement.setAttribute('playsinline', true);
+                    videoElement.play();
+
+                    const canvasElement = document.createElement('canvas');
+                    const canvasContext = canvasElement.getContext('2d');
+
+                    function scan() {
+                        if (videoElement.readyState === videoElement.HAVE_ENOUGH_DATA) {
+                            canvasElement.height = videoElement.videoHeight;
+                            canvasElement.width = videoElement.videoWidth;
+                            canvasContext.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
+
+                            const imageData = canvasContext.getImageData(0, 0, canvasElement.width, canvasElement.height);
+                            const qrCode = jsQR(imageData.data, canvasElement.width, canvasElement.height);
+
+                            if (qrCode) {
+                                const resultDiv = document.getElementById('qr-result');
+                                document.getElementById('qr-result-content').textContent = qrCode.data;
+                                resultDiv.style.display = 'block';
+
+                                videoElement.srcObject.getTracks().forEach(track => track.stop());
+                                canvasElement.remove();
+                            }
+                        }
+                        requestAnimationFrame(scan);
+                    }
+                    scan();
+                })
+                .catch(function (err) {
+                    alert('Error accessing camera: ' + err);
+                });
+        });
+    </script>
+   
+    <script>
+        // QR Scanner functionality (unchanged)
+        document.getElementById('scan-qr').addEventListener('click', function () {
+            const videoElement = document.createElement('video');
+            document.body.appendChild(videoElement);
+
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                .then(function (stream) {
+                    videoElement.srcObject = stream;
+                    videoElement.setAttribute('playsinline', true);
+                    videoElement.play();
+
+                    const canvasElement = document.createElement('canvas');
+                    const canvasContext = canvasElement.getContext('2d');
+
+                    function scan() {
+                        if (videoElement.readyState === videoElement.HAVE_ENOUGH_DATA) {
+                            canvasElement.height = videoElement.videoHeight;
+                            canvasElement.width = videoElement.videoWidth;
+                            canvasContext.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
+
+                            const imageData = canvasContext.getImageData(0, 0, canvasElement.width, canvasElement.height);
+                            const qrCode = jsQR(imageData.data, canvasElement.width, canvasElement.height);
+
+                            if (qrCode) {
+                                document.getElementById('qr-result').innerText = "QR Code Result: " + qrCode.data;
+                                videoElement.srcObject.getTracks().forEach(track => track.stop());
+                                canvasElement.remove();
+                            }
+                        }
+                        requestAnimationFrame(scan);
+                    }
+                    scan();
+                })
+                .catch(function (err) {
+                    alert('Error accessing camera: ' + err);
+                });
+        });
+
+        // Capture Photo functionality (unchanged)
+        document.getElementById('start-camera').addEventListener('click', function () {
+            const canvasElement = document.getElementById('canvas');
+            const videoElement = document.createElement('video');
+            const context = canvasElement.getContext('2d');
+
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function (stream) {
+                    videoElement.srcObject = stream;
+                    videoElement.setAttribute('playsinline', true);
+                    videoElement.play();
+
+                    // Capture the image once the camera is ready
+                    videoElement.addEventListener('playing', function () {
+                        context.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
+                        // Optionally, stop the camera after capturing the photo
+                        stream.getTracks().forEach(track => track.stop());
+                    });
+                })
+                .catch(function (err) {
+                    alert('Error accessing camera: ' + err);
+                });
+        });
+    </script>
+</body>
+</html>
