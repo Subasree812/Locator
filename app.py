@@ -7,6 +7,7 @@ client = MongoClient("mongodb+srv://KSRCT:KSRCTV2024@cluster17.3ly7x.mongodb.net
 db = client["locator"]
 persons_collection = db["persons"]
 
+
 @app.route('/')
 def home():
     return render_template("search.html")
